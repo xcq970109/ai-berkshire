@@ -1,0 +1,9 @@
+# Optional Python dependencies for auxiliary tools in tools/:
+# - tools/build_site.py: markdown, pypinyin
+# - tools/wechat_archive.py: beautifulsoup4, markdownify
+# Core research tools (financial_rigor.py, report_audit.py, terminal_value.py,
+# reports_index.py, twstock_data.py, evals/) use only the Python 3 standard library.
+markdown>=3.6
+pypinyin>=0.51
+beautifulsoup4>=4.12
+markdownify>=0.13

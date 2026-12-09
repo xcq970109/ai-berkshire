@@ -1,19 +1,33 @@
-# AI Berkshire Codex Guide
+# AI Berkshire Agent Guide
 
 This repository contains investment research workflows, reports, and shared
-validation tools. Keep compatibility with both Claude Code and Codex users.
+validation tools. Keep compatibility with Claude Code, Codex, and Antigravity
+users.
 
 ## Project Layout
 
-- `skills/*.md`: Claude Code slash-command source files.
+- `skills/*.md`: Claude Code slash-command source files (canonical workflow
+  source).
 - `codex-skills/*/SKILL.md`: Codex skill packages. Most are generated from
   `skills/*.md`; Codex-only hand-written packages are allowed when clearly
   marked and no same-named `skills/*.md` source exists.
 - `codex-prompts/*.md`: generated Codex custom prompts for slash-command
   style entry points. These are a compatibility layer; skills remain preferred.
-- `tools/*.py`: shared financial validation and data tools used by both systems.
+- `.agents/skills/*/SKILL.md`: Antigravity skill packages. Generated from
+  `skills/*.md` by `scripts/sync-agy-skills.py`, plus optional hand-written
+  overlays (such as `investment-memo-craft`).
+- `.agents/environment.json` & `.agents/hooks.json`: Antigravity cloud
+  environment setup and lifecycle hooks.
+- `GEMINI.md`: Antigravity-loaded investment research discipline, report naming
+  rules, and Antigravity tool/subagent conventions.
+- `tools/*.py`: shared financial validation and data tools used across all
+  clients.
 - `reports/`: research outputs. Do not rewrite unrelated reports while changing
   tooling or skills.
+- `scripts/sync-agy-skills.py`: regenerates Antigravity skills from
+  `skills/*.md`.
+- `scripts/install-agy-skills.sh`: optionally installs Antigravity skills into
+  `~/.gemini/config/skills/` for global cross-repo use.
 - `scripts/sync-codex-skills.py`: regenerates Codex skills from `skills/*.md`.
 - `scripts/install-codex-skills.sh` / `scripts/install-codex-skills.bat`:
   installs Codex skills locally.
@@ -26,17 +40,22 @@ validation tools. Keep compatibility with both Claude Code and Codex users.
 
 - Treat `skills/*.md` as the canonical workflow source.
 - After changing any file in `skills/`, run:
+  `python3 scripts/sync-agy-skills.py`
+  and:
   `python3 scripts/sync-codex-skills.py`
 - If slash prompt compatibility is needed, also run:
   `python3 scripts/sync-codex-prompts.py`
-- Do not manually edit generated `codex-skills/*/SKILL.md` unless also updating
-  the corresponding source in `skills/`.
-- For Codex-only hand-written packages under `codex-skills/`, keep them clearly
-  marked as Codex-only and do not create a same-named `skills/*.md` file unless
-  intentionally adopting the workflow for Claude Code too.
+- Do not manually edit generated `codex-skills/*/SKILL.md` or
+  `.agents/skills/*/SKILL.md` unless also updating the corresponding source in
+  `skills/`.
+- For hand-written packages under `codex-skills/` or `.agents/skills/` (such as
+  `investment-memo-craft`), keep them clearly marked and do not create a
+  same-named `skills/*.md` file unless intentionally adopting the workflow for
+  Claude Code too.
 - Keep tool paths compatible with the documented checkout path:
   `~/ai-berkshire/tools/...`
-- Keep `CLAUDE.md` for Claude Code behavior and this `AGENTS.md` for Codex
+- Keep `CLAUDE.md` for Claude Code behavior, `GEMINI.md` for Antigravity
+  research rules, and this `AGENTS.md` for shared Codex/Antigravity repository
   behavior.
 
 ## Research Quality Rules
@@ -62,8 +81,10 @@ validation tools. Keep compatibility with both Claude Code and Codex users.
 - Keep changes scoped to the requested skill, tool, script, or documentation.
 - Before finishing a skill/tool change, run the relevant syntax or generation
   check. For compatibility changes, run:
+  `python3 scripts/sync-agy-skills.py`
   `python3 scripts/sync-codex-skills.py`
-- To verify generated Codex artifacts are current without rewriting files, run:
+- To verify generated artifacts are current without rewriting files, run:
+  `python3 scripts/sync-agy-skills.py --check`
   `python3 scripts/sync-codex-skills.py --check`
   and, when slash prompts are relevant:
   `python3 scripts/sync-codex-prompts.py --check`

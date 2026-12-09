@@ -30,7 +30,7 @@ RUNS_DIR = EVALS_DIR / "runs"
 LEADERBOARD_PATH = EVALS_DIR / "LEADERBOARD.md"
 
 SANDBOX_COPY_DIRS = ("skills", "tools")
-SANDBOX_COPY_FILES = ("CLAUDE.md", "AGENTS.md")
+SANDBOX_COPY_FILES = ("CLAUDE.md", "AGENTS.md", "GEMINI.md")
 
 
 def load_benchmark_meta() -> Dict[str, Any]:
@@ -63,6 +63,15 @@ def create_clean_sandbox(
                 sandbox / dname,
                 ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "local", ".git"),
             )
+    # 挂载 Antigravity 原生技能目录（不挂载 hooks.json，避免闭卷冻结日期任务被注入当前系统日期；
+    # 若显式传入 skill_override_dir 做 A/B 对比，也不混入未覆盖的 .agents/skills）。
+    agy_skills_src = repo_root / ".agents" / "skills"
+    if skill_override_dir is None and agy_skills_src.is_dir():
+        shutil.copytree(
+            agy_skills_src,
+            sandbox / ".agents" / "skills",
+            ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".git"),
+        )
     for fname in SANDBOX_COPY_FILES:
         src = repo_root / fname
         if src.is_file():
