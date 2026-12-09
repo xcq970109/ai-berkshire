@@ -65,6 +65,9 @@ AI Berkshire 是面向长期价值投资者的 AI 研究框架与工具集，基
 
 ## 索引、同步与 Git 纪律
 
+- **仓库与目标分支（重要）**：本仓库 `xcq970109/ai-berkshire` 是个人 Fork，**所有 PR、合并与推送的目标仓库和目标分支必须指向 `xcq970109/ai-berkshire` 的 `main`**，严禁默认指向原上游 `xbtlin/ai-berkshire`：
+  - 使用 `gh` 创建 PR 时必须显式指定：`gh pr create --repo xcq970109/ai-berkshire --base main --head <当前分支>`。
+  - 提供网页端建 PR 链接时使用显式对比地址：`https://github.com/xcq970109/ai-berkshire/compare/main...xcq970109:ai-berkshire:<分支名>?expand=1`。
 - **修改 `skills/*.md` 后**：运行 `python3 scripts/sync-agy-skills.py` 和 `python3 scripts/sync-codex-skills.py` 保持多端同步（验证用 `--check`）。
 - **推送报告前必做**：运行 `python3 tools/reports_index.py` 刷新 `reports/README.md`、`reports/index.json` 和 `README.md`；推送前先 `git pull --rebase origin main`；不要提交中间草稿（如 `data_collection.md`）。
 - 新建**专题目录或筛选池目录**需登记进 `reports/_index/config.json`，否则会被识别为公司目录。
